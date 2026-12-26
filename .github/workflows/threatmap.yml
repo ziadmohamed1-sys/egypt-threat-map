@@ -1,0 +1,56 @@
+name: egypt-threat-map data
+
+# Hourly refresh. The Action pulls the public feeds, recomputes the aggregates
+# and commits one small JSON. The page is static and reads that file.
+# No secrets are needed. Nothing here invents a number.
+
+on:
+  schedule:
+    - cron: "17 * * * *"      # every hour at :17 UTC
+  workflow_dispatch:           # run by hand from the Actions tab
+
+permissions:
+  contents: write              # needed to commit the refreshed data
+
+concurrency:
+  group: threatmap-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # No npm install: the builder uses only node: builtins.
+      - name: Build data
+        run: node scripts/build-data.mjs
+
+      - name: Commit refreshed data
+        run: |
+          git config user.name  "egypt-threat-map bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/egypt-threat.json data/history.json data/geo-cache.json
+          if git diff --staged --quiet; then
+            echo "no change this run"
+          else
+            git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      # If a feed dies, the build still succeeds and the page says which part
+      # is missing. The step below only fails the run when nothing at all
+      # could be collected, so a dead hour is visible in the Actions tab.
+      - name: Fail loudly if no feed answered
+        run: |
+          node -e '
+            const d = require("./data/egypt-threat.json");
+            const ok = d.sources.filter(s => s.ok).length;
+            console.log(`feeds ok: ${ok}/${d.sources.length}`);
+            if (ok === 0) { console.error("every feed failed"); process.exit(1); }
+          '
