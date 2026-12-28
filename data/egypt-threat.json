@@ -1,19 +1,8 @@
 {
  "schema": 1,
- "generated_at": "2026-12-27T22:54:02.972Z",
+ "generated_at": "2026-12-28T02:52:35.868Z",
  "window": "hourly snapshot",
  "sources": [
-  {
-   "id": "cins",
-   "name": "CINSscore CI Army",
-   "url": "https://cinsscore.com/list/ci-badguys.txt",
-   "kind": "blocklist",
-   "ok": true,
-   "http_status": 200,
-   "bytes": 213652,
-   "items": 15000,
-   "note": "Scored list of IPs seen attacking, from CINSscore's sensor network."
-  },
   {
    "id": "feodo",
    "name": "abuse.ch Feodo Tracker — botnet C2 list",
@@ -24,24 +13,35 @@
    "note": "Command-and-control servers of known botnets. The country field is the C2 host's location, not the victim's."
   },
   {
+   "id": "cins",
+   "name": "CINSscore CI Army",
+   "url": "https://cinsscore.com/list/ci-badguys.txt",
+   "kind": "blocklist",
+   "ok": true,
+   "http_status": 200,
+   "bytes": 213020,
+   "items": 15000,
+   "note": "Scored list of IPs seen attacking, from CINSscore's sensor network."
+  },
+  {
    "id": "blocklistde",
    "name": "Blocklist.de",
    "url": "https://lists.blocklist.de/lists/all.txt",
    "kind": "blocklist",
    "ok": true,
    "http_status": 200,
-   "bytes": 356029,
-   "items": 24221,
+   "bytes": 357787,
+   "items": 24325,
    "note": "IPs their sensors saw attacking, refreshed continuously. Membership is a listing, not a packet count.",
    "services": {
-    "ssh": 5501,
-    "mail": 12732,
-    "imap": 3738,
-    "bots": 2198,
-    "apache": 10873,
-    "bruteforcelogin": 1134,
-    "sip": 128,
-    "ftp": 408
+    "ssh": 5535,
+    "mail": 12747,
+    "imap": 3739,
+    "bots": 2245,
+    "apache": 10903,
+    "bruteforcelogin": 1091,
+    "sip": 122,
+    "ftp": 390
    },
    "failed_services": []
   },
@@ -75,13 +75,18 @@
   }
  ],
  "egypt": {
-  "unique_ips": 54,
+  "unique_ips": 64,
   "unknown_governorate": 0,
   "by_asn": [
    {
     "asn": "8452",
     "name": "TE-AS - IDDQD-AS",
-    "count": 35
+    "count": 42
+   },
+   {
+    "asn": "24835",
+    "name": "Vodafone Data - Vodafone Data",
+    "count": 8
    },
    {
     "asn": "24863",
@@ -89,14 +94,9 @@
     "count": 7
    },
    {
-    "asn": "24835",
-    "name": "Vodafone Data - Vodafone Data",
-    "count": 6
-   },
-   {
     "asn": "36992",
     "name": "ETISALAT MISR - ETISALAT MISR",
-    "count": 5
+    "count": 6
    },
    {
     "asn": "2561",
@@ -107,11 +107,11 @@
   "by_governorate": [
    {
     "gov": "Cairo",
-    "count": 34
+    "count": 39
    },
    {
     "gov": "Giza",
-    "count": 13
+    "count": 17
    },
    {
     "gov": "Qalyubia",
@@ -132,12 +132,16 @@
    {
     "gov": "Alexandria",
     "count": 1
+   },
+   {
+    "gov": "Dakahlia",
+    "count": 1
    }
   ],
   "by_service": [
    {
     "service": "ssh",
-    "count": 11
+    "count": 15
    },
    {
     "service": "bots",
@@ -157,24 +161,28 @@
    },
    {
     "service": "bruteforcelogin",
-    "count": 3
+    "count": 4
    },
    {
     "service": "sip",
     "count": 1
    }
   ],
-  "share_of_scanned_pool_pct": 0.133,
-  "scanned_pool": 40601,
+  "share_of_scanned_pool_pct": 0.157,
+  "scanned_pool": 40705,
   "new_since_last_run": [
-   "102.184.132.207",
-   "102.187.176.62",
-   "102.44.22.140",
-   "156.195.64.55",
-   "156.201.155.83",
-   "197.45.184.25",
-   "81.10.79.203",
-   "195.246.59.1"
+   "154.177.143.39",
+   "196.218.130.13",
+   "196.221.37.94",
+   "41.32.176.106",
+   "82.129.253.90",
+   "41.234.143.186",
+   "41.32.217.26",
+   "194.79.103.229",
+   "196.219.72.45",
+   "197.32.21.0",
+   "197.35.41.98",
+   "197.52.175.225"
   ],
   "ips": [
    {
@@ -257,18 +265,18 @@
     "targets": 0
    },
    {
-    "ip": "154.176.211.85",
+    "ip": "154.177.143.39",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
     "feeds": [
      "blocklistde"
     ],
     "services": [
-     "apache"
+     "ssh"
     ],
-    "gov": "Cairo",
-    "region": "Cairo Governorate",
-    "city": "Cairo",
+    "gov": "Giza",
+    "region": "Giza",
+    "city": "Giza",
     "reports": 0,
     "targets": 0
    },
@@ -446,6 +454,20 @@
     "targets": 0
    },
    {
+    "ip": "194.79.103.229",
+    "asn": "36992",
+    "asName": "ETISALAT MISR - ETISALAT MISR",
+    "feeds": [
+     "cins"
+    ],
+    "services": [],
+    "gov": "Giza",
+    "region": "Giza",
+    "city": "Ash-Shaykh Zāyid",
+    "reports": 0,
+    "targets": 0
+   },
+   {
     "ip": "195.246.59.1",
     "asn": "2561",
     "asName": "Egyptian Universities Network (EUN) - Egyptian Universities Network (EUN)",
@@ -504,6 +526,22 @@
     "targets": 0
    },
    {
+    "ip": "196.218.130.13",
+    "asn": "8452",
+    "asName": "TE-AS - IDDQD-AS",
+    "feeds": [
+     "blocklistde"
+    ],
+    "services": [
+     "ssh"
+    ],
+    "gov": "Giza",
+    "region": "Giza",
+    "city": "Ash-Shaykh Zāyid",
+    "reports": 0,
+    "targets": 0
+   },
+   {
     "ip": "196.218.23.114",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
@@ -550,7 +588,7 @@
     "targets": 0
    },
    {
-    "ip": "196.219.5.241",
+    "ip": "196.219.72.45",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
     "feeds": [
@@ -591,6 +629,23 @@
     "gov": "Giza",
     "region": "Giza",
     "city": "Giza",
+    "reports": 0,
+    "targets": 0
+   },
+   {
+    "ip": "196.221.37.94",
+    "asn": "24835",
+    "asName": "Vodafone Data - Vodafone Data",
+    "feeds": [
+     "blocklistde"
+    ],
+    "services": [
+     "apache",
+     "bruteforcelogin"
+    ],
+    "gov": "Cairo",
+    "region": "Cairo Governorate",
+    "city": "Cairo",
     "reports": 0,
     "targets": 0
    },
@@ -705,6 +760,34 @@
     "targets": 0
    },
    {
+    "ip": "197.32.21.0",
+    "asn": "8452",
+    "asName": "TE-AS - IDDQD-AS",
+    "feeds": [
+     "cins"
+    ],
+    "services": [],
+    "gov": "Giza",
+    "region": "Giza",
+    "city": "Giza",
+    "reports": 0,
+    "targets": 0
+   },
+   {
+    "ip": "197.35.41.98",
+    "asn": "8452",
+    "asName": "TE-AS - IDDQD-AS",
+    "feeds": [
+     "cins"
+    ],
+    "services": [],
+    "gov": "Dakahlia",
+    "region": "Dakahlia",
+    "city": "Al Mansurah",
+    "reports": 0,
+    "targets": 0
+   },
+   {
     "ip": "197.44.15.210",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
@@ -769,6 +852,20 @@
     "targets": 0
    },
    {
+    "ip": "197.52.175.225",
+    "asn": "8452",
+    "asName": "TE-AS - IDDQD-AS",
+    "feeds": [
+     "cins"
+    ],
+    "services": [],
+    "gov": "Cairo",
+    "region": "Cairo Governorate",
+    "city": "Cairo",
+    "reports": 0,
+    "targets": 0
+   },
+   {
     "ip": "197.56.199.6",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
@@ -828,6 +925,50 @@
     "services": [
      "ssh"
     ],
+    "gov": "Cairo",
+    "region": "Cairo Governorate",
+    "city": "Cairo",
+    "reports": 0,
+    "targets": 0
+   },
+   {
+    "ip": "41.234.143.186",
+    "asn": "8452",
+    "asName": "TE-AS - IDDQD-AS",
+    "feeds": [
+     "cins"
+    ],
+    "services": [],
+    "gov": "Cairo",
+    "region": "Cairo Governorate",
+    "city": "Cairo",
+    "reports": 0,
+    "targets": 0
+   },
+   {
+    "ip": "41.32.176.106",
+    "asn": "8452",
+    "asName": "TE-AS - IDDQD-AS",
+    "feeds": [
+     "blocklistde"
+    ],
+    "services": [
+     "ssh"
+    ],
+    "gov": "Cairo",
+    "region": "Cairo Governorate",
+    "city": "Cairo",
+    "reports": 0,
+    "targets": 0
+   },
+   {
+    "ip": "41.32.217.26",
+    "asn": "8452",
+    "asName": "TE-AS - IDDQD-AS",
+    "feeds": [
+     "cins"
+    ],
+    "services": [],
     "gov": "Cairo",
     "region": "Cairo Governorate",
     "city": "Cairo",
@@ -1010,6 +1151,22 @@
     "city": "Cairo",
     "reports": 0,
     "targets": 0
+   },
+   {
+    "ip": "82.129.253.90",
+    "asn": "24835",
+    "asName": "Vodafone Data - Vodafone Data",
+    "feeds": [
+     "blocklistde"
+    ],
+    "services": [
+     "ssh"
+    ],
+    "gov": "Cairo",
+    "region": "Cairo Governorate",
+    "city": "Cairo",
+    "reports": 0,
+    "targets": 0
    }
   ],
   "ips_truncated": 0
@@ -1018,51 +1175,51 @@
   "top_source_countries": [
    {
     "cc": "US",
-    "count": 14771
+    "count": 14869
    },
    {
     "cc": "CN",
-    "count": 6961
-   },
-   {
-    "cc": "RU",
-    "count": 3051
+    "count": 6484
    },
    {
     "cc": "GB",
-    "count": 2794
+    "count": 3090
+   },
+   {
+    "cc": "RU",
+    "count": 3049
    },
    {
     "cc": "DE",
-    "count": 1332
+    "count": 1424
    },
    {
     "cc": "FR",
-    "count": 1238
+    "count": 1262
    },
    {
     "cc": "IN",
-    "count": 831
-   },
-   {
-    "cc": "KR",
-    "count": 747
-   },
-   {
-    "cc": "BR",
-    "count": 724
+    "count": 847
    },
    {
     "cc": "HK",
-    "count": 685
+    "count": 755
    },
    {
-    "cc": "UA",
-    "count": 557
+    "cc": "KR",
+    "count": 723
+   },
+   {
+    "cc": "BR",
+    "count": 716
    },
    {
     "cc": "SG",
-    "count": 488
+    "count": 556
+   },
+   {
+    "cc": "UA",
+    "count": 553
    }
   ],
   "top_ports": [
@@ -1138,58 +1295,7 @@
    }
   ],
   "top_ports_day": "2026-12-27",
-  "isc_top_attacking": [
-   {
-    "ip": "91.191.209.198",
-    "attacks": 8153,
-    "count": 157503
-   },
-   {
-    "ip": "185.94.111.1",
-    "attacks": 7310,
-    "count": 92652
-   },
-   {
-    "ip": "74.50.61.103",
-    "attacks": 5888,
-    "count": 126939
-   },
-   {
-    "ip": "66.240.205.34",
-    "attacks": 4671,
-    "count": 71264
-   },
-   {
-    "ip": "207.90.244.6",
-    "attacks": 4525,
-    "count": 50541
-   },
-   {
-    "ip": "80.82.77.33",
-    "attacks": 4497,
-    "count": 86187
-   },
-   {
-    "ip": "80.82.77.139",
-    "attacks": 4488,
-    "count": 86409
-   },
-   {
-    "ip": "207.90.244.3",
-    "attacks": 4466,
-    "count": 118978
-   },
-   {
-    "ip": "71.6.199.23",
-    "attacks": 4282,
-    "count": 78375
-   },
-   {
-    "ip": "167.94.145.27",
-    "attacks": 4112,
-    "count": 47562
-   }
-  ]
+  "isc_top_attacking": []
  },
  "target_side": {
   "available": false,
@@ -1246,6 +1352,13 @@
    "t": "2026-12-27T22:54:02.972Z",
    "egypt_ips": 54,
    "scanned_pool": 40601,
+   "feeds_ok": 6,
+   "feeds_total": 6
+  },
+  {
+   "t": "2026-12-28T02:52:35.868Z",
+   "egypt_ips": 64,
+   "scanned_pool": 40705,
    "feeds_ok": 6,
    "feeds_total": 6
   }
