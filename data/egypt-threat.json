@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-28T02:52:35.868Z",
+ "generated_at": "2026-12-28T11:37:41.030Z",
  "window": "hourly snapshot",
  "sources": [
   {
@@ -13,39 +13,6 @@
    "note": "Command-and-control servers of known botnets. The country field is the C2 host's location, not the victim's."
   },
   {
-   "id": "cins",
-   "name": "CINSscore CI Army",
-   "url": "https://cinsscore.com/list/ci-badguys.txt",
-   "kind": "blocklist",
-   "ok": true,
-   "http_status": 200,
-   "bytes": 213020,
-   "items": 15000,
-   "note": "Scored list of IPs seen attacking, from CINSscore's sensor network."
-  },
-  {
-   "id": "blocklistde",
-   "name": "Blocklist.de",
-   "url": "https://lists.blocklist.de/lists/all.txt",
-   "kind": "blocklist",
-   "ok": true,
-   "http_status": 200,
-   "bytes": 357787,
-   "items": 24325,
-   "note": "IPs their sensors saw attacking, refreshed continuously. Membership is a listing, not a packet count.",
-   "services": {
-    "ssh": 5535,
-    "mail": 12747,
-    "imap": 3739,
-    "bots": 2245,
-    "apache": 10903,
-    "bruteforcelogin": 1091,
-    "sip": 122,
-    "ftp": 390
-   },
-   "failed_services": []
-  },
-  {
    "id": "isc-topips",
    "name": "SANS ISC / DShield — top attacking IPs",
    "url": "https://isc.sans.edu/api/topips/records/2000?json",
@@ -53,6 +20,17 @@
    "ok": true,
    "items": 2000,
    "note": "DShield sensor network: reports = packets blocked from that IP, targets = distinct destination IPs."
+  },
+  {
+   "id": "cins",
+   "name": "CINSscore CI Army",
+   "url": "https://cinsscore.com/list/ci-badguys.txt",
+   "kind": "blocklist",
+   "ok": true,
+   "http_status": 200,
+   "bytes": 213245,
+   "items": 15000,
+   "note": "Scored list of IPs seen attacking, from CINSscore's sensor network."
   },
   {
    "id": "isc-topports",
@@ -65,6 +43,28 @@
    "note": "Global top 10 destination ports from the DShield sensor network. Not Egypt-specific."
   },
   {
+   "id": "blocklistde",
+   "name": "Blocklist.de",
+   "url": "https://lists.blocklist.de/lists/all.txt",
+   "kind": "blocklist",
+   "ok": true,
+   "http_status": 200,
+   "bytes": 366337,
+   "items": 24895,
+   "note": "IPs their sensors saw attacking, refreshed continuously. Membership is a listing, not a packet count.",
+   "services": {
+    "ssh": 5541,
+    "mail": 12756,
+    "imap": 3799,
+    "bots": 2527,
+    "apache": 11116,
+    "bruteforcelogin": 1100,
+    "sip": 123,
+    "ftp": 390
+   },
+   "failed_services": []
+  },
+  {
    "id": "iptoasn",
    "name": "iptoasn.com IPv4 routing table (ASN + country)",
    "url": "https://iptoasn.com/data/ip2asn-v4-u32.tsv.gz",
@@ -75,28 +75,28 @@
   }
  ],
  "egypt": {
-  "unique_ips": 64,
-  "unknown_governorate": 0,
+  "unique_ips": 59,
+  "unknown_governorate": 1,
   "by_asn": [
    {
     "asn": "8452",
     "name": "TE-AS - IDDQD-AS",
-    "count": 42
+    "count": 37
    },
    {
     "asn": "24835",
     "name": "Vodafone Data - Vodafone Data",
-    "count": 8
-   },
-   {
-    "asn": "24863",
-    "name": "Link Egypt (Link.NET) - Link Egypt (Link.NET)",
-    "count": 7
+    "count": 10
    },
    {
     "asn": "36992",
     "name": "ETISALAT MISR - ETISALAT MISR",
     "count": 6
+   },
+   {
+    "asn": "24863",
+    "name": "Link Egypt (Link.NET) - Link Egypt (Link.NET)",
+    "count": 5
    },
    {
     "asn": "2561",
@@ -107,18 +107,14 @@
   "by_governorate": [
    {
     "gov": "Cairo",
-    "count": 39
+    "count": 38
    },
    {
     "gov": "Giza",
-    "count": 17
+    "count": 12
    },
    {
     "gov": "Qalyubia",
-    "count": 2
-   },
-   {
-    "gov": "Gharbiyya",
     "count": 2
    },
    {
@@ -134,7 +130,15 @@
     "count": 1
    },
    {
-    "gov": "Dakahlia",
+    "gov": "Ismailia",
+    "count": 1
+   },
+   {
+    "gov": "Gharbiyya",
+    "count": 1
+   },
+   {
+    "gov": "Monufia",
     "count": 1
    }
   ],
@@ -149,11 +153,11 @@
    },
    {
     "service": "mail",
-    "count": 8
+    "count": 7
    },
    {
     "service": "imap",
-    "count": 7
+    "count": 6
    },
    {
     "service": "apache",
@@ -168,21 +172,17 @@
     "count": 1
    }
   ],
-  "share_of_scanned_pool_pct": 0.157,
-  "scanned_pool": 40705,
+  "share_of_scanned_pool_pct": 0.143,
+  "scanned_pool": 41275,
   "new_since_last_run": [
-   "154.177.143.39",
-   "196.218.130.13",
-   "196.221.37.94",
-   "41.32.176.106",
-   "82.129.253.90",
-   "41.234.143.186",
-   "41.32.217.26",
-   "194.79.103.229",
-   "196.219.72.45",
-   "197.32.21.0",
-   "197.35.41.98",
-   "197.52.175.225"
+   "196.221.165.63",
+   "81.10.22.58",
+   "81.10.41.200",
+   "84.36.25.114",
+   "154.182.24.98",
+   "196.221.164.144",
+   "197.134.254.60",
+   "197.44.121.97"
   ],
   "ips": [
    {
@@ -281,20 +281,6 @@
     "targets": 0
    },
    {
-    "ip": "154.177.54.148",
-    "asn": "8452",
-    "asName": "TE-AS - IDDQD-AS",
-    "feeds": [
-     "cins"
-    ],
-    "services": [],
-    "gov": "Giza",
-    "region": "Giza",
-    "city": "Giza",
-    "reports": 0,
-    "targets": 0
-   },
-   {
     "ip": "154.178.246.168",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
@@ -311,20 +297,6 @@
     "targets": 0
    },
    {
-    "ip": "154.178.34.123",
-    "asn": "8452",
-    "asName": "TE-AS - IDDQD-AS",
-    "feeds": [
-     "cins"
-    ],
-    "services": [],
-    "gov": "Cairo",
-    "region": "Cairo Governorate",
-    "city": "Cairo",
-    "reports": 0,
-    "targets": 0
-   },
-   {
     "ip": "154.182.142.9",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
@@ -335,6 +307,20 @@
     "gov": "Giza",
     "region": "Giza",
     "city": "Giza",
+    "reports": 0,
+    "targets": 0
+   },
+   {
+    "ip": "154.182.24.98",
+    "asn": "8452",
+    "asName": "TE-AS - IDDQD-AS",
+    "feeds": [
+     "cins"
+    ],
+    "services": [],
+    "gov": null,
+    "region": "Beni Suweif",
+    "city": "Banī Suwayf",
     "reports": 0,
     "targets": 0
    },
@@ -542,20 +528,6 @@
     "targets": 0
    },
    {
-    "ip": "196.218.23.114",
-    "asn": "8452",
-    "asName": "TE-AS - IDDQD-AS",
-    "feeds": [
-     "cins"
-    ],
-    "services": [],
-    "gov": "Giza",
-    "region": "Giza",
-    "city": "Ash-Shaykh Zāyid",
-    "reports": 0,
-    "targets": 0
-   },
-   {
     "ip": "196.219.224.230",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
@@ -602,13 +574,29 @@
     "targets": 0
    },
    {
-    "ip": "196.221.164.156",
+    "ip": "196.221.164.144",
     "asn": "24835",
     "asName": "Vodafone Data - Vodafone Data",
     "feeds": [
      "cins"
     ],
     "services": [],
+    "gov": "Cairo",
+    "region": "Cairo Governorate",
+    "city": "Cairo",
+    "reports": 0,
+    "targets": 0
+   },
+   {
+    "ip": "196.221.165.63",
+    "asn": "24835",
+    "asName": "Vodafone Data - Vodafone Data",
+    "feeds": [
+     "blocklistde"
+    ],
+    "services": [
+     "ssh"
+    ],
     "gov": "Cairo",
     "region": "Cairo Governorate",
     "city": "Cairo",
@@ -666,6 +654,20 @@
     "targets": 0
    },
    {
+    "ip": "197.134.254.60",
+    "asn": "24835",
+    "asName": "Vodafone Data - Vodafone Data",
+    "feeds": [
+     "cins"
+    ],
+    "services": [],
+    "gov": "Monufia",
+    "region": "Monufia",
+    "city": "Tala",
+    "reports": 0,
+    "targets": 0
+   },
+   {
     "ip": "197.160.126.154",
     "asn": "24863",
     "asName": "Link Egypt (Link.NET) - Link Egypt (Link.NET)",
@@ -714,36 +716,6 @@
     "targets": 0
    },
    {
-    "ip": "197.163.75.232",
-    "asn": "24863",
-    "asName": "Link Egypt (Link.NET) - Link Egypt (Link.NET)",
-    "feeds": [
-     "blocklistde"
-    ],
-    "services": [
-     "ssh"
-    ],
-    "gov": "Giza",
-    "region": "Giza",
-    "city": "Abū an Numrus",
-    "reports": 0,
-    "targets": 0
-   },
-   {
-    "ip": "197.164.196.251",
-    "asn": "24863",
-    "asName": "Link Egypt (Link.NET) - Link Egypt (Link.NET)",
-    "feeds": [
-     "cins"
-    ],
-    "services": [],
-    "gov": "Cairo",
-    "region": "Cairo Governorate",
-    "city": "Cairo",
-    "reports": 0,
-    "targets": 0
-   },
-   {
     "ip": "197.199.224.52",
     "asn": "36992",
     "asName": "ETISALAT MISR - ETISALAT MISR",
@@ -774,16 +746,16 @@
     "targets": 0
    },
    {
-    "ip": "197.35.41.98",
+    "ip": "197.44.121.97",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
     "feeds": [
      "cins"
     ],
     "services": [],
-    "gov": "Dakahlia",
-    "region": "Dakahlia",
-    "city": "Al Mansurah",
+    "gov": "Cairo",
+    "region": "Cairo Governorate",
+    "city": "Cairo",
     "reports": 0,
     "targets": 0
    },
@@ -848,20 +820,6 @@
     "gov": "Giza",
     "region": "Giza",
     "city": "Giza",
-    "reports": 0,
-    "targets": 0
-   },
-   {
-    "ip": "197.52.175.225",
-    "asn": "8452",
-    "asName": "TE-AS - IDDQD-AS",
-    "feeds": [
-     "cins"
-    ],
-    "services": [],
-    "gov": "Cairo",
-    "region": "Cairo Governorate",
-    "city": "Cairo",
     "reports": 0,
     "targets": 0
    },
@@ -990,20 +948,6 @@
     "targets": 0
    },
    {
-    "ip": "41.33.15.36",
-    "asn": "8452",
-    "asName": "TE-AS - IDDQD-AS",
-    "feeds": [
-     "cins"
-    ],
-    "services": [],
-    "gov": "Giza",
-    "region": "Giza",
-    "city": "Giza",
-    "reports": 0,
-    "targets": 0
-   },
-   {
     "ip": "41.33.204.186",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
@@ -1050,37 +994,6 @@
     "targets": 0
    },
    {
-    "ip": "41.38.70.49",
-    "asn": "8452",
-    "asName": "TE-AS - IDDQD-AS",
-    "feeds": [
-     "cins"
-    ],
-    "services": [],
-    "gov": "Giza",
-    "region": "Giza",
-    "city": "Giza",
-    "reports": 0,
-    "targets": 0
-   },
-   {
-    "ip": "41.42.219.220",
-    "asn": "8452",
-    "asName": "TE-AS - IDDQD-AS",
-    "feeds": [
-     "blocklistde"
-    ],
-    "services": [
-     "mail",
-     "imap"
-    ],
-    "gov": "Cairo",
-    "region": "Cairo Governorate",
-    "city": "Cairo",
-    "reports": 0,
-    "targets": 0
-   },
-   {
     "ip": "41.43.244.121",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
@@ -1097,35 +1010,35 @@
     "targets": 0
    },
    {
-    "ip": "41.65.68.75",
-    "asn": "36992",
-    "asName": "ETISALAT MISR - ETISALAT MISR",
-    "feeds": [
-     "cins"
-    ],
-    "services": [],
-    "gov": "Cairo",
-    "region": "Cairo Governorate",
-    "city": "Cairo",
-    "reports": 0,
-    "targets": 0
-   },
-   {
-    "ip": "81.10.55.117",
+    "ip": "81.10.22.58",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
     "feeds": [
      "cins"
     ],
     "services": [],
-    "gov": "Gharbiyya",
-    "region": "Gharbia",
-    "city": "Tanta",
+    "gov": "Cairo",
+    "region": "Cairo Governorate",
+    "city": "New Cairo",
     "reports": 0,
     "targets": 0
    },
    {
-    "ip": "81.10.62.220",
+    "ip": "81.10.41.200",
+    "asn": "8452",
+    "asName": "TE-AS - IDDQD-AS",
+    "feeds": [
+     "cins"
+    ],
+    "services": [],
+    "gov": "Ismailia",
+    "region": "Ismailia Governorate",
+    "city": "Ismailia",
+    "reports": 0,
+    "targets": 0
+   },
+   {
+    "ip": "81.10.55.117",
     "asn": "8452",
     "asName": "TE-AS - IDDQD-AS",
     "feeds": [
@@ -1167,6 +1080,20 @@
     "city": "Cairo",
     "reports": 0,
     "targets": 0
+   },
+   {
+    "ip": "84.36.25.114",
+    "asn": "36992",
+    "asName": "ETISALAT MISR - ETISALAT MISR",
+    "feeds": [
+     "cins"
+    ],
+    "services": [],
+    "gov": "Cairo",
+    "region": "Cairo Governorate",
+    "city": "Al Qāhirah al Jadīdah",
+    "reports": 0,
+    "targets": 0
    }
   ],
   "ips_truncated": 0
@@ -1175,51 +1102,51 @@
   "top_source_countries": [
    {
     "cc": "US",
-    "count": 14869
+    "count": 15434
    },
    {
     "cc": "CN",
-    "count": 6484
-   },
-   {
-    "cc": "GB",
-    "count": 3090
+    "count": 6517
    },
    {
     "cc": "RU",
-    "count": 3049
+    "count": 3050
    },
    {
-    "cc": "DE",
-    "count": 1424
+    "cc": "GB",
+    "count": 2946
    },
    {
     "cc": "FR",
-    "count": 1262
+    "count": 1380
+   },
+   {
+    "cc": "DE",
+    "count": 1284
    },
    {
     "cc": "IN",
-    "count": 847
-   },
-   {
-    "cc": "HK",
-    "count": 755
+    "count": 900
    },
    {
     "cc": "KR",
-    "count": 723
+    "count": 745
    },
    {
     "cc": "BR",
-    "count": 716
+    "count": 740
    },
    {
-    "cc": "SG",
-    "count": 556
+    "cc": "HK",
+    "count": 732
    },
    {
     "cc": "UA",
-    "count": 553
+    "count": 565
+   },
+   {
+    "cc": "SG",
+    "count": 510
    }
   ],
   "top_ports": [
@@ -1295,7 +1222,58 @@
    }
   ],
   "top_ports_day": "2026-12-27",
-  "isc_top_attacking": []
+  "isc_top_attacking": [
+   {
+    "ip": "89.248.163.200",
+    "attacks": 9396,
+    "count": 364709
+   },
+   {
+    "ip": "91.191.209.198",
+    "attacks": 8153,
+    "count": 157503
+   },
+   {
+    "ip": "185.94.111.1",
+    "attacks": 7310,
+    "count": 92652
+   },
+   {
+    "ip": "66.240.205.34",
+    "attacks": 4671,
+    "count": 72021
+   },
+   {
+    "ip": "207.90.244.6",
+    "attacks": 4525,
+    "count": 50541
+   },
+   {
+    "ip": "80.82.77.33",
+    "attacks": 4497,
+    "count": 86187
+   },
+   {
+    "ip": "71.6.199.23",
+    "attacks": 4282,
+    "count": 79470
+   },
+   {
+    "ip": "167.94.145.27",
+    "attacks": 4112,
+    "count": 47562
+   },
+   {
+    "ip": "167.94.145.29",
+    "attacks": 4105,
+    "count": 46867
+   },
+   {
+    "ip": "167.94.145.25",
+    "attacks": 4103,
+    "count": 46309
+   }
+  ]
  },
  "target_side": {
   "available": false,
@@ -1359,6 +1337,13 @@
    "t": "2026-12-28T02:52:35.868Z",
    "egypt_ips": 64,
    "scanned_pool": 40705,
+   "feeds_ok": 6,
+   "feeds_total": 6
+  },
+  {
+   "t": "2026-12-28T11:37:41.030Z",
+   "egypt_ips": 59,
+   "scanned_pool": 41275,
    "feeds_ok": 6,
    "feeds_total": 6
   }
